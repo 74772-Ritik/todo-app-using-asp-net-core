@@ -1,0 +1,28 @@
+@model TodoApp.Models.Todo
+
+@{
+    ViewData["Title"] = "Edit Todo";
+}
+
+<div class="container mt-4">
+    <h1>Edit Todo</h1>
+
+    <form method="post" class="mt-4">
+        <div class="form-group mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="title" id="title" class="form-control" value="@Model.Title" required>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" name="isCompleted" id="isCompleted" class="form-check-input" @(Model.IsCompleted ? "checked" : "")>
+            <label class="form-check-label" for="isCompleted">
+                Mark as Completed
+            </label>
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-primary">Update</button>
+            <a href="/todos" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
